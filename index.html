@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>História do Futebol</title>
+   <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>A Fascinante História do Futebol</h1>
+        <p>Uma jornada pelos momentos mais marcantes do esporte mais popular do mundo.</p>
+    </header>
+
+    <main id="history-container">
+        <!-- Os "tópicos quadrados" serão inseridos aqui pelo JavaScript ou diretamente no HTML -->
+        <div class="topic-card" data-topic="origem">
+            <h2>Origens Antigas</h2>
+            <p>Os primeiros vestígios de jogos com bola.</p>
+        </div>
+        <div class="topic-card" data-topic="inglaterra">
+            <h2>Nascimento Moderno</h2>
+            <p>O desenvolvimento das regras na Inglaterra.</p>
+        </div>
+        <div class="topic-card" data-topic="copa">
+            <h2>Primeiras Copas</h2>
+            <p>A criação e as edições iniciais da Copa do Mundo.</p>
+        </div>
+        <div class="topic-card" data-topic="brasil">
+            <h2>O Futebol no Brasil</h2>
+            <p>A paixão nacional e seus grandes nomes.</p>
+        </div>
+        <div class="topic-card" data-topic="evolucao">
+            <h2>Evolução e Inovações</h2>
+            <p>Táticas, tecnologia e a globalização do esporte.</p>
+        </div>
+    </main>
+
+    <div id="detail-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3 id="modal-title"></h3>
+            <p id="modal-text"></p>
+            <img id="modal-image" src="" alt="">
+        </div>
+    </div>
+
+    <!-- Elemento para a bola de futebol -->
+    <div id="football-ball"></div>
+
+    <!-- Opcional: Áudio de fundo. Lembre-se que navegadores podem bloquear autoplay. -->
+    <!-- <audio id="background-audio" loop autoplay>
+        <source src="caminho-para-audio-de-estadio.mp3" type="audio/mpeg">
+        Seu navegador não suporta a tag de áudio.
+    </audio> -->
+
+    <footer>
+        <p>&copy; criado por Hugo Paz Viana .</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

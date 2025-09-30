@@ -1,0 +1,269 @@
+/* --- Melhorias e Adições para o CSS --- */
+
+:root {
+    --primary-green: #28a745; /* Verde do campo */
+    --dark-green: #1e7e34;
+    --primary-blue: #007bff; /* Azul de time */
+    --dark-blue: #0056b3;
+    --primary-red: #dc3545; /* Vermelho de time/destaque */
+    --light-grey: #f8f9fa; /* Fundo leve */
+    --text-color: #343a40; /* Cor do texto */
+    --white: #ffffff;
+    --line-color: rgba(255, 255, 255, 0.7); /* Cor das linhas do campo */
+    --ball-color1: #ffffff;
+    --ball-color2: #343a40; /* Preto/cinza para a bola */
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--dark-green); /* Fundo verde escuro */
+    color: var(--text-color);
+    line-height: 1.6;
+
+    /* Imagem de fundo de campo de futebol com efeito parallax */
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Soccer_field_hd_background.jpg/1280px-Soccer_field_hd_background.jpg'); /* Imagem de campo real */
+    background-attachment: fixed;
+    background-size: cover; /* Cobre toda a área */
+    background-position: center center;
+    background-repeat: no-repeat;
+    overflow-x: hidden; /* Evita barra de rolagem horizontal desnecessária */
+
+    /* Efeito de linhas de campo - Exemplo com gradientes */
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        /* Linhas horizontais */
+        linear-gradient(to right, var(--line-color) 1px, transparent 1px),
+        linear-gradient(to right, var(--line-color) 1px, transparent 1px),
+        linear-gradient(to right, var(--line-color) 1px, transparent 1px),
+        /* Linhas verticais */
+        linear-gradient(to bottom, var(--line-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--line-color) 1px, transparent 1px);
+    background-size:
+        20% 100%, /* Largura das "linhas de campo" */
+        20% 100%,
+        20% 100%,
+        100% 20%, /* Altura das "linhas de campo" */
+        100% 20%;
+    background-position:
+        center top, center bottom, center center, /* Posição das linhas horizontais */
+        left center, right center; /* Posição das linhas verticais */
+    opacity: 0.1; /* Transparência das linhas */
+    pointer-events: none; /* Garante que as linhas não atrapalhem cliques */
+    z-index: -1; /* Fica atrás do conteúdo */
+}
+
+header {
+    background-color: rgba(var(--dark-green), 0.8); /* Fundo semi-transparente para ver o campo */
+    color: var(--white);
+    text-align: center;
+    padding: 2em 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 10;
+}
+
+header h1 {
+    margin-bottom: 0.5em;
+    font-size: 2.8em; /* Tamanho maior */
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4); /* Sombra mais intensa */
+}
+
+header p {
+    font-size: 1.3em;
+}
+
+#history-container {
+    background-color: rgba(255, 255, 255, 0.9); /* Fundo branco semi-transparente para o conteúdo */
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    padding: 3em;
+    max-width: 1200px;
+    margin: 2em auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px; /* Mais espaço entre os cartões */
+    position: relative;
+    z-index: 5;
+}
+
+/* Animação de entrada para os cartões */
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.topic-card {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+    animation: fadeInSlideUp 0.8s ease-out forwards;
+    background-color: var(--white);
+    border-radius: 10px; /* Borda mais suave */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    padding: 30px; /* Mais padding */
+    width: 280px;
+    height: 220px; /* Altura ligeiramente maior */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out; /* Transição mais abrangente */
+    position: relative;
+    overflow: hidden; /* Garante que elementos filhos não vazem */
+}
+
+.topic-card:hover {
+    transform: translateY(-10px) scale(1.08) rotateX(8deg); /* Efeito 3D mais pronunciado */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    background-color: var(--primary-blue);
+    color: var(--white);
+}
+
+.topic-card::before { /* Efeito de gramado sobre o card */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(45deg, rgba(var(--dark-green), 0.1) 25%, transparent 25%),
+                      linear-gradient(-45deg, rgba(var(--dark-green), 0.1) 25%, transparent 25%),
+                      linear-gradient(45deg, transparent 75%, rgba(var(--dark-green), 0.1) 75%),
+                      linear-gradient(-45deg, transparent 75%, rgba(var(--dark-green), 0.1) 75%);
+    background-size: 20px 20px;
+    opacity: 0.5;
+    z-index: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.topic-card:hover::before {
+    opacity: 0; /* Remove o efeito de gramado no hover */
+}
+
+.topic-card h2, .topic-card p {
+    position: relative; /* Para ficar acima do ::before */
+    z-index: 1;
+}
+
+.topic-card h2 {
+    color: var(--primary-green);
+    font-size: 1.8em; /* Fonte maior */
+}
+
+.topic-card:hover h2 {
+    color: var(--white);
+}
+
+.topic-card p {
+    font-size: 1.1em;
+    color: var(--text-color);
+}
+
+.topic-card:hover p {
+    color: var(--white);
+}
+
+/* Estilos para o Modal */
+.modal-content {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    max-width: 800px; /* Modal maior */
+}
+
+#modal-title {
+    color: var(--primary-blue);
+    font-size: 2.2em; /* Título maior */
+    text-align: center;
+}
+
+#modal-text {
+    margin-bottom: 25px;
+    font-size: 1.15em;
+    text-align: justify;
+    max-height: 400px; /* Limita a altura do texto */
+    overflow-y: auto; /* Adiciona scroll se o texto for grande */
+    padding-right: 10px; /* Espaço para a barra de rolagem */
+}
+
+/* Scrollbar personalizada */
+#modal-text::-webkit-scrollbar {
+    width: 8px;
+}
+#modal-text::-webkit-scrollbar-track {
+    background: var(--light-grey);
+    border-radius: 10px;
+}
+#modal-text::-webkit-scrollbar-thumb {
+    background: var(--primary-green);
+    border-radius: 10px;
+}
+#modal-text::-webkit-scrollbar-thumb:hover {
+    background: var(--dark-green);
+}
+
+#modal-image {
+    border: 3px solid var(--primary-green);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+#modal-image:hover {
+    transform: scale(1.03); /* Zoom leve */
+}
+
+/* Estilo para a bola de futebol */
+#football-ball {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    background-color: var(--ball-color1);
+    border-radius: 50%;
+    /* Padrão da bola */
+    background-image:
+        radial-gradient(circle at 70% 30%, var(--ball-color2) 20%, transparent 20.5%),
+        radial-gradient(circle at 30% 70%, var(--ball-color2) 20%, transparent 20.5%),
+        radial-gradient(circle at 70% 70%, var(--ball-color2) 20%, transparent 20.5%),
+        radial-gradient(circle at 30% 30%, var(--ball-color2) 20%, transparent 20.5%);
+    background-size: 50% 50%;
+    background-repeat: no-repeat;
+    background-position: top left, top right, bottom left, bottom right;
+    border: 2px solid var(--ball-color2);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5), 0 5px 15px rgba(0, 0, 0, 0.4);
+    z-index: 999; /* Acima de tudo */
+    pointer-events: none; /* Não bloqueia cliques */
+    transform: translate(-50%, -50%); /* Centraliza no cursor */
+    display: none; /* Escondido por padrão, JavaScript o mostrará */
+}
+
+/* Footer com fundo escuro e texto claro */
+footer {
+    background-color: var(--dark-green);
+    color: var(--white);
+    text-align: center;
+    padding: 1.2em 0;
+    margin-top: 3em;
+    position: relative;
+    width: 100%;
+    box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
